@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaTeX AI Generator - Biến ý tưởng thành tài liệu hoàn hảo</title>
+    <meta name="description"
+        content="Nền tảng AI tạo file PDF chuẩn LaTeX từ văn bản và hình ảnh thô. Không cần học code LaTeX.">
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Background Elements -->
+    <div class="bg-blur object-1"></div>
+    <div class="bg-blur object-2"></div>
+    <div class="bg-blur object-3"></div>
+
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>TeXify AI</span>
+        </div>
+        <nav>
+            <a href="#" class="active">Tạo mới</a>
+            <a href="#">Templates</a>
+            <a href="#">Lịch sử</a>
+        </nav>
+        <div class="user-profile">
+            <img src="https://ui-avatars.com/api/?name=User&background=6c5ce7&color=fff" alt="User Profile">
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Chất lượng LaTeX. Sự đơn giản của AI.</h1>
+            <p>Tải lên nội dung thô và mô tả mong muốn của bạn. AI sẽ format và biên dịch ra file PDF hoàn hảo trong vài
+                giây.</p>
+        </section>
+
+        <section id="workspace" class="workspace glass-panel">
+            <div id="step-1" class="step-container active">
+                <div class="input-grid">
+                    <!-- Dropzone -->
+                    <div class="file-dropzone" id="dropzone">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <h3>Kéo thả nội dung vào đây</h3>
+                        <p>Hỗ trợ: .txt, .docx, .md, .png, .jpg</p>
+                        <button type="button" class="btn-primary mt-4" id="btnBrowse">Chọn File</button>
+                        <input type="file" id="fileInput" multiple hidden>
+                        <div id="fileList" class="file-list"></div>
+                    </div>
+
+                    <!-- Options -->
+                    <div class="options-panel">
+                        <div class="option-group">
+                            <label for="templateSelect"><i class="fa-regular fa-file-lines"></i> Chọn Template</label>
+                            <select id="templateSelect" class="custom-select">
+                                <option value="report">Báo cáo học thuật (Chung)</option>
+                                <option value="hust">Báo cáo Đồ án Bách Khoa (HUST)</option>
+                                <option value="ieee">Bài báo IEEE</option>
+                                <option value="thesis">Luận văn Tốt nghiệp</option>
+                            </select>
+                        </div>
+
+                        <div class="option-group prompt-group">
+                            <label for="aiPrompt"><i class="fa-solid fa-robot"></i> Mô tả yêu cầu (Tùy chọn)</label>
+                            <textarea id="aiPrompt"
+                                placeholder="Ví dụ: Định dạng báo cáo của tôi, nhớ để ảnh vào giữa dưới mục 1.2 nhé..."></textarea>
+                        </div>
+
+                        <button type="button" class="btn-generate" id="btnGenerate">
+                            <i class="fa-solid fa-bolt"></i> Tạo PDF Ngay
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Step -->
+            <div id="step-2" class="step-container hidden">
+                <div class="processing-status">
+                    <div class="spinner">
+                        <svg viewBox="0 0 50 50">
+                            <circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="4"></circle>
+                        </svg>
+                    </div>
+                    <h2 id="processTitle">AI đang phân tích nội dung...</h2>
+
+                    <div class="process-steps">
+                        <div class="step-item active" id="prog-1">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span>Phân tích văn bản & hình ảnh</span>
+                        </div>
+                        <div class="step-item" id="prog-2">
+                            <i class="fa-solid fa-code"></i>
+                            <span>Sinh mã code LaTeX</span>
+                        </div>
+                        <div class="step-item" id="prog-3">
+                            <i class="fa-solid fa-gears"></i>
+                            <span>Biên dịch pdflatex (Self-healing)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result Step -->
+            <div id="step-3" class="step-container hidden">
+                <div class="result-header">
+                    <h2><i class="fa-solid fa-circle-check" style="color: #00b894;"></i> Hoàn tất! Tài liệu của bạn đã
+                        sẵn sàng.</h2>
+                    <div class="action-buttons">
+                        <button type="button" class="btn-outline" id="btnViewCode"><i class="fa-solid fa-code"></i> Xem
+                            Source .tex</button>
+                        <button type="button" class="btn-primary" id="btnDownload"><i class="fa-solid fa-download"></i>
+                            Tải PDF</button>
+                        <button type="button" class="btn-ghost" id="btnReset"><i class="fa-solid fa-rotate-left"></i>
+                            Tạo mới</button>
+                    </div>
+                </div>
+
+                <div class="preview-area">
+                    <div class="pdf-mockup" id="pdfPreview" style="padding: 0;">
+                        <!-- Mock PDF Image (Will be replaced) -->
+                        <div class="pdf-page" id="mockupPage" style="margin: 2rem auto;">
+                            <div class="pdf-cover">TRƯỜNG ĐẠI HỌC BÁCH KHOA HÀ NỘI</div>
+                            <div class="pdf-title">BÁO CÁO BÀI TẬP LỚN</div>
+                            <div class="pdf-author">Họ và tên: Nguyễn Văn A<br>MSSV: 2026xxxx</div>
+                            <div class="pdf-content">
+                                <h3>MỤC LỤC</h3>
+                                <div class="toc-line"><span>1. Giới thiệu chung</span><span>1</span></div>
+                                <div class="toc-line"><span>2. Cơ sở lý thuyết</span><span>2</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="code-editor-panel hidden" id="codePanel">
+                        <div class="editor-header">
+                            <span>main.tex</span>
+                            <i class="fa-solid fa-xmark" id="btnCloseCode"></i>
+                        </div>
+                        <pre><code class="language-latex" id="latexCode">
+\documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{vietnam}
+\usepackage{graphicx}
+\usepackage{amsmath}
+
+\title{Báo cáo Đồ án AI}
+\author{Your Name}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\chapter{Giới thiệu chung}
+Đây là phần mở đầu được AI tự động sinh ra dựa trên nội dung thô...
+\end{document}
+                        </code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

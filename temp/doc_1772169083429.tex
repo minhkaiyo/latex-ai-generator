@@ -1,0 +1,140 @@
+\documentclass{report}
+
+% Gói cơ bản cho tiếng Việt
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[vietnamese]{babel}
+
+% Các gói thông dụng khác (có thể thêm/bớt tùy nhu cầu)
+\usepackage{amsmath} % Để viết công thức toán học
+\usepackage{graphicx} % Để chèn hình ảnh
+\usepackage{geometry} % Để thiết lập lề trang
+\geometry{a4paper, total={16cm,24cm}, left=2.5cm, right=2.5cm, top=3cm, bottom=3cm} % Thiết lập lề tiêu chuẩn
+\usepackage{float} % Để kiểm soát vị trí hình ảnh/bảng
+\usepackage{fancyhdr} % Để tùy chỉnh header/footer (nếu cần)
+\usepackage{enumitem} % Để tùy chỉnh danh sách
+
+% Thông tin tài liệu
+% Các biến này sẽ được sử dụng trong trang tiêu đề mô phỏng
+\title{BÁO CÁO ĐỀ TÀI MẪU} % Tiêu đề chính của báo cáo
+\author{Họ và Tên Sinh viên: [Tên Sinh viên]\\ Mã số Sinh viên: [Mã số Sinh viên]\\ Lớp: [Lớp Học]} % Thông tin tác giả/sinh viên
+\date{\vietnamesephrases{Hà Nội, ngày \today}} % Ngày nộp
+
+% Thiết lập header/footer (có thể tùy chỉnh thêm nếu cần)
+\pagestyle{fancy}
+\fancyhf{} % Xóa header và footer hiện có
+\fancyhead[L]{\nouppercase{\leftmark}} % Tên chương ở bên trái header
+\fancyhead[R]{\thepage} % Số trang ở bên phải header
+\renewcommand{\headrulewidth}{0.4pt} % Độ dày của đường kẻ dưới header
+
+\begin{document}
+
+% --- Trang tiêu đề Đại học Bách Khoa Hà Nội (mô phỏng) ---
+\begin{titlepage}
+    \centering
+    % Logo HUST (nếu có, cần tệp logo_hust.png hoặc .jpg trong cùng thư mục)
+    % \includegraphics[width=0.2\textwidth]{logo_hust.png}\\[1cm] 
+    % Bỏ comment dòng trên và thay đổi tên tệp nếu bạn có tệp logo HUST
+    
+    \textsc{\Large BỘ GIÁO DỤC VÀ ĐÀO TẠO}\\[0.5cm]
+    \textsc{\huge ĐẠI HỌC BÁCH KHOA HÀ NỘI}\\[1cm]
+    
+    \rule{0.8\textwidth}{0.8pt}\\[0.5cm]
+    \textsc{\Huge \@title}\\[0.5cm] % Sử dụng tiêu đề đã định nghĩa bằng \title
+    \rule{0.8\textwidth}{0.8pt}\\[1.5cm]
+    
+    \large\textbf{Sinh viên thực hiện: \@author}\\[0.5cm] % Sử dụng thông tin tác giả đã định nghĩa bằng \author
+    \large\textbf{Giảng viên hướng dẫn: [Tên Giảng viên Hướng dẫn]}\\[2cm]
+    
+    {\Large \@date}\\[2cm] % Sử dụng ngày đã định nghĩa bằng \date
+    
+\end{titlepage}
+
+% --- Trang tóm tắt/lời nói đầu (không đánh số) ---
+\chapter*{Lời nói đầu}
+\addcontentsline{toc}{chapter}{Lời nói đầu} % Thêm "Lời nói đầu" vào mục lục
+Đây là phần mở đầu của báo cáo, giới thiệu tổng quan về đề tài, lý do chọn đề tài và cấu trúc của báo cáo.
+\newpage
+
+% --- Mục lục ---
+\tableofcontents
+\newpage
+
+% --- Nội dung chính của báo cáo ---
+\chapter{Chương 1: Giới thiệu chung}
+\section{Đặt vấn đề}
+Nội dung này được tạo ra để minh họa cấu trúc của một tài liệu LaTeX chuẩn cho một báo cáo hoặc đồ án. Nó bao gồm các yếu tố cơ bản như tiêu đề, mục lục, các chương, mục và tiểu mục.
+
+\subsection{Mục đích nghiên cứu}
+Mục đích của báo cáo này là trình bày cách cấu trúc một tài liệu khoa học bằng LaTeX, với sự hỗ trợ đầy đủ cho tiếng Việt và mô phỏng theo một mẫu tài liệu chuẩn của Đại học Bách Khoa Hà Nội (HUST).
+
+\section{Tổng quan tài liệu}
+LaTeX là một hệ thống soạn thảo tài liệu chất lượng cao, rất phổ biến trong giới khoa học và kỹ thuật do khả năng tạo ra các tài liệu có bố cục chuyên nghiệp và đẹp mắt.
+
+\subsection{Cấu trúc báo cáo}
+Báo cáo này được tổ chức thành các chương như sau:
+\begin{enumerate}[label=\textbf{Chương \arabic*:}]
+    \item Giới thiệu chung
+    \item Cơ sở lý thuyết
+    \item Thực nghiệm và kết quả
+    \item Kết luận và kiến nghị
+\end{enumerate}
+
+\chapter{Chương 2: Cơ sở lý thuyết}
+\section{Các khái niệm cơ bản}
+Trong phần này, chúng ta sẽ xem xét các khái niệm nền tảng liên quan đến đề tài. Ví dụ về công thức toán học trong LaTeX:
+Phương trình nổi tiếng của Einstein:
+$$ E = mc^2 $$
+hay một công thức đơn giản khác trong dòng văn bản: $x^2 + y^2 = z^2$.
+
+\section{Hình ảnh và bảng biểu}
+LaTeX cũng cung cấp các công cụ mạnh mẽ để chèn và quản lý hình ảnh, bảng biểu.
+
+\begin{figure}[h]
+    \centering
+    % \includegraphics[width=0.7\textwidth]{example-image-a} % Bỏ comment nếu bạn có tệp hình ảnh
+    \rule{0.7\textwidth}{3cm} % Placeholder hình ảnh
+    \caption{Ví dụ về một hình ảnh minh họa trong báo cáo.}
+    \label{fig:hinh_anh_minh_hoa}
+\end{figure}
+
+Bảng dưới đây minh họa cách trình bày dữ liệu:
+
+\begin{table}[h]
+    \centering
+    \caption{Dữ liệu mẫu cho báo cáo}
+    \label{tab:bang_du_lieu}
+    \begin{tabular}{|l|c|r|}
+        \hline
+        \textbf{Mục} & \textbf{Giá trị A} & \textbf{Giá trị B} \\
+        \hline
+        Dữ liệu 1 & 100 & 25.5 \\
+        Dữ liệu 2 & 150 & 30.2 \\
+        Dữ liệu 3 & 200 & 18.7 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\chapter{Chương 3: Thực nghiệm và kết quả}
+\section{Phương pháp thực nghiệm}
+Phần này mô tả chi tiết các bước thực hiện thí nghiệm hoặc phương pháp thu thập dữ liệu.
+
+\section{Kết quả đạt được}
+Các kết quả chính từ quá trình thực nghiệm sẽ được trình bày tại đây, có thể bao gồm các biểu đồ, đồ thị và phân tích.
+
+\chapter{Chương 4: Kết luận và kiến nghị}
+\section{Kết luận}
+Báo cáo đã trình bày cấu trúc cơ bản của một tài liệu LaTeX chuẩn, đáp ứng các yêu cầu về tiếng Việt và mô phỏng theo mẫu tài liệu của Đại học Bách Khoa Hà Nội.
+
+\section{Kiến nghị}
+Đề xuất các hướng nghiên cứu tiếp theo hoặc cải tiến cho đề tài.
+
+% --- Tài liệu tham khảo (không đánh số) ---
+\chapter*{Tài liệu tham khảo}
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo} % Thêm "Tài liệu tham khảo" vào mục lục
+\begin{thebibliography}{99}
+    \bibitem{latexbook} Leslie Lamport. \textit{LaTeX: A Document Preparation System}. Addison-Wesley Professional, 2nd edition, 1994.
+    \bibitem{vietnameselatex} Nguyễn Hữu Thọ. \textit{Soạn thảo tài liệu tiếng Việt với LaTeX}. NXB Khoa học và Kỹ thuật, 2005.
+\end{thebibliography}
+
+\end{document}
